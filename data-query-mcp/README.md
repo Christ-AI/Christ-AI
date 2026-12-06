@@ -12,3 +12,18 @@ SELECT region, SUM(quantity) AS units FROM catalog GROUP BY region ORDER BY regi
 ~~~
 
 Les résultats sont plafonnés à 100 lignes. Le jeu d’exemple contient des produits fictifs. La reconstruction en mémoire à chaque appel convient à une démonstration sur petit fichier.
+
+## Démonstration locale
+
+Depuis ce dossier, lancer les commandes suivantes. Le client démarre le serveur, lit le schéma et vérifie les trois totaux du jeu fourni.
+
+~~~sh
+python -m pip install mcp==1.26.0
+python demo.py
+~~~
+
+| Région | Unités |
+|---|---:|
+| East | 120 |
+| North | 450 |
+| South | 125 |
